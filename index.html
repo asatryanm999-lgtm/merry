@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մերի - 17 տարեկան</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --light-blue: #f0f8ff; /* Շատ բաց կապույտ */
+            --accent-blue: #add8e6; /* Նուրբ երկնագույն */
+            --text: #455a64; /* Մուգ մոխրագույն տեքստ */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; font-family: 'Montserrat', sans-serif; background: #ffffff; color: var(--text); scroll-snap-type: y mandatory; overflow-y: scroll; scroll-behavior: smooth; }
+        
+        section { 
+            height: 100vh; width: 100%; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; padding: 20px; scroll-snap-align: start; position: relative;
+        }
+
+        /* ԲԱՑՄԱՆ ԷԿՐԱՆ՝ ՄԱՔՈՒՐ ՖՈՆՈՎ (առանց url()) */
+        #welcome-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(240,248,255,1), rgba(255,255,255,1)); /* Մաքուր բաց կապույտ-սպիտակ գրադիենտ */
+            z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .flower-decor { font-size: 2.8rem; margin: 15px; opacity: 0.9; }
+        .title { font-family: 'Dancing Script', cursive; font-size: 3.8rem; color: var(--accent-blue); margin-bottom: 10px; }
+        
+        .info-card { 
+            background: var(--light-blue); padding: 30px; border-radius: 50px 15px 50px 15px; 
+            box-shadow: 0 10px 30px rgba(176,196,222,0.2); max-width: 360px; width: 100%;
+            border: 2px solid #ffffff;
+        }
+
+        .timer { display: flex; gap: 12px; margin-top: 25px; justify-content: center; }
+        .t-unit { background: white; color: var(--text); padding: 12px; border-radius: 15px; min-width: 70px; border: 1px solid var(--light-blue); }
+        .t-unit span { display: block; font-size: 1.5rem; font-weight: bold; }
+
+        .rsvp-input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #ddd; outline: none; font-family: 'Montserrat'; }
+        
+        .btn-wa { background: #25D366; color: white; padding: 18px; border: none; border-radius: 35px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(37,211,102,0.3); }
+        
+        .open-btn { background: var(--accent-blue); color: white; padding: 18px 60px; border: none; border-radius: 50px; cursor: pointer; font-size: 1.3rem; margin-top: 25px; box-shadow: 0 8px 20px rgba(173,216,230,0.4); text-transform: uppercase; letter-spacing: 2px; }
+        
+        #music-btn { position: fixed; top: 25px; right: 25px; z-index: 1000; background: white; border-radius: 50%; width: 50px; height: 50px; display: none; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); cursor: pointer; border: 1px solid var(--light-blue); }
+    </style>
+</head>
+<body>
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <div id="welcome-overlay">
+        <div class="flower-decor">🌸</div> <h1 class="title">Մերի - 17</h1>
+        <p style="letter-spacing: 3px; font-weight: 300;">ԾՆՆԴՅԱՆ ՀՐԱՎԵՐ</p>
+        <button class="open-btn" onclick="openInvitation()">Բացել</button>
+        <div class="flower-decor">🌿</div> </div>
+
+    <div id="main-content" style="display: none;">
+        <section>
+            <div class="flower-decor">💎</div>
+            <h2 class="title" style="font-size: 2.5rem;">Մայիսի 8, 2026</h2>
+            <div class="info-card">
+                <p>Մինչև իմ տոնը մնացել է՝</p>
+                <div class="timer">
+                    <div class="t-unit"><span id="days">0</span><small>օր</small></div>
+                    <div class="t-unit"><span id="hours">0</span><small>ժամ</small></div>
+                    <div class="t-unit"><span id="mins">0</span><small>րոպե</small></div>
+                </div>
+            </div>
+        </section>
+<section>
+            <div class="info-card">
+                <h3 style="margin-bottom: 20px; color: var(--accent-blue);">📍 Որտե՞ղ</h3>
+                <p>Սիրով սպասում եմ բոլորիդ</p>
+                <p style="margin: 15px 0; font-size: 1.3rem;"><b>"Ino"</b> ռեստորանում</p>
+                <p>Սկիզբը՝ 18:00</p>
+                <a href="https://www.google.com/maps/embed?pb=...հասցե14" target="_blank" style="color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; display: block; margin-top: 20px; border-bottom: 1px dashed;">Տեսնել քարտեզի վրա 🗺️</a>
+            </div>
+            <div class="flower-decor">✨</div>
+        </section>
+
+        <section>
+            <div class="info-card" style="padding: 20px;">
+                <h3 style="color: var(--accent-blue);">RSVP</h3>
+                <p style="font-size: 0.8rem; margin: 10px 0;">Հաստատեք Ձեր ներկայությունը</p>
+                
+                <input type="text" id="gName" placeholder="Ձեր Անունը" class="rsvp-input">
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="adultsCount" placeholder="Մեծեր" class="rsvp-input" min="0">
+                    <input type="number" id="kidsCount" placeholder="Երեխաներ" class="rsvp-input" min="0">
+                </div>
+                
+                <input type="text" id="musicPref" placeholder="Ի՞նչ երաժշտություն եք սիրում" class="rsvp-input">
+                
+                <button class="btn-wa" onclick="sendToWhatsApp()">
+                    Հաստատել (WhatsApp)
+                </button>
+            </div>
+            <div class="flower-decor">🌸</div>
+        </section>
+    </div>
+<script>
+        const audio = document.getElementById("bgMusic");
+        
+        function openInvitation() {
+            audio.currentTime = 37; 
+            audio.play().catch(e => { console.log("Play blocked"); });
+            document.getElementById("music-btn").style.display = "flex";
+            document.getElementById("welcome-overlay").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("welcome-overlay").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) audio.play(); else audio.pause();
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById("gName").value;
+            const adults = document.getElementById("adultsCount").value || 0;
+            const kids = document.getElementById("kidsCount").value || 0;
+            const music = document.getElementById("musicPref").value || "Չի նշվել";
+            const phone = "37496872922";
+
+            if (name) {
+                const message = `Ողջույն, Մերի ջան: ✨%0AԵս՝ ${name}-ս, կգամ քո 17-ամյակին:%0A%0A👨‍👩‍👧‍👦 Հյուրերի քանակը՝%0A- Մեծեր: ${adults}%0A- Երեխաներ: ${kids}%0A%0A🎵 Երաժշտություն: ${music}%0A%0AՍպասում ենք սիրով! 🌸`;
+                window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            } else {
+                alert("Խնդրում եմ լրացնել անունը ✨");
+            }
+        }
+
+        const target = new Date("May 8, 2026 18:00:00").getTime();
+        setInterval(() => {
+            const diff = target - new Date().getTime();
+            document.getElementById("days").innerText = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+            document.getElementById("hours").innerText = Math.max(0, Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+            document.getElementById("mins").innerText = Math.max(0, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+        }, 1000);
+    </script>
+</body>
+</html>
+
